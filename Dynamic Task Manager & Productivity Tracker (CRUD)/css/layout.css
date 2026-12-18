@@ -429,13 +429,14 @@
     block-size: 100dvb;
     box-shadow: var(--shadow-lg);
     transform: translateX(-105%);
-    transition: transform var(--transition-base), visibility var(--transition-base);
+    transition: transform var(--transition-base), visibility 0s linear 220ms;
     visibility: hidden;
     z-index: 60;
   }
 
   .sidebar.is-open {
     transform: translateX(0);
+    transition: transform var(--transition-base), visibility 0s linear 0s;
     visibility: visible;
   }
 

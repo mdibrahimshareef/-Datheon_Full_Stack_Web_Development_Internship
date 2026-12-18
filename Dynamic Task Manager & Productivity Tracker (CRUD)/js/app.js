@@ -55,14 +55,23 @@
       isDrawerOpen = true;
       syncViewportState();
       closeBtn.focus();
+      global.requestAnimationFrame(() => {
+        if (isDrawerOpen && !sidebar.contains(document.activeElement)) {
+          closeBtn.focus();
+        }
+      });
     };
 
     const closeDrawer = (restoreFocus = true) => {
       if (!isDrawerOpen) return;
-      const wasFocusedInside = sidebar.contains(document.activeElement);
+      const shouldRestore =
+        restoreFocus &&
+        (sidebar.contains(document.activeElement) ||
+          document.activeElement === document.body ||
+          document.activeElement === openBtn);
       isDrawerOpen = false;
       syncViewportState();
-      if (restoreFocus && wasFocusedInside) {
+      if (shouldRestore) {
         openBtn.focus();
       }
     };
