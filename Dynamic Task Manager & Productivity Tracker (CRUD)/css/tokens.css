@@ -1,0 +1,145 @@
+/* ==========================================================================
+   TASKFLOW Design System Tokens
+   Supports light & dark modes via native color-scheme and light-dark()
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-slow: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout measurements */
+  --sidebar-width: 264px;
+  --sidebar-tablet-width: 220px;
+  --topbar-height: 68px;
+
+  /* Primary palette */
+  --color-primary-solid: light-dark(#4f46e5, #4f46e5);
+  --color-primary-hover: light-dark(#4338ca, #6366f1);
+  --color-primary-text: light-dark(#4338ca, #a5b4fc);
+  --color-primary-tint: light-dark(#eef2ff, rgba(99, 102, 241, 0.16));
+  --color-on-primary: #ffffff;
+
+  /* Background & Surface colors */
+  --color-bg-app: light-dark(#f6f7fb, #0d1017);
+  --color-bg-sidebar: light-dark(#ffffff, #121621);
+  --color-bg-surface: light-dark(#ffffff, #171c29);
+  --color-bg-surface-elevated: light-dark(#ffffff, #1c2333);
+  --color-bg-subtle: light-dark(#f1f3f8, #1e2536);
+  --color-bg-hover: light-dark(#f3f4f9, #222a3d);
+  --color-bg-active: light-dark(#eef2ff, rgba(99, 102, 241, 0.18));
+
+  /* Text colors */
+  --color-text-primary: light-dark(#111827, #f3f4f6);
+  --color-text-secondary: light-dark(#4b5563, #cbd5e1);
+  --color-text-muted: light-dark(#525a67, #a3b1c6);
+  --color-text-disabled: light-dark(#525a67, #94a3b8);
+
+  /* Border colors */
+  --color-border-subtle: light-dark(#e5e7eb, rgba(255, 255, 255, 0.08));
+  --color-border-default: light-dark(#d1d5db, rgba(255, 255, 255, 0.13));
+  --color-border-control: light-dark(#7c8596, #64748b);
+  --color-border-focus: light-dark(#4338ca, #818cf8);
+
+  /* Status colors (Success, Warning, Danger, Info) */
+  --color-success: light-dark(#15803d, #4ade80);
+  --color-success-solid: light-dark(#15803d, #16a34a);
+  --color-success-tint: light-dark(#dcfce7, rgba(34, 197, 94, 0.15));
+  --color-success-text: light-dark(#14532d, #86efac);
+
+  --color-warning: light-dark(#b45309, #fbbf24);
+  --color-warning-tint: light-dark(#fef3c7, rgba(245, 158, 11, 0.16));
+  --color-warning-text: light-dark(#78350f, #fde68a);
+
+  --color-danger: light-dark(#dc2626, #f87171);
+  --color-danger-solid: light-dark(#dc2626, #dc2626);
+  --color-danger-hover: light-dark(#b91c1c, #ef4444);
+  --color-danger-tint: light-dark(#fee2e2, rgba(239, 68, 68, 0.16));
+  --color-danger-text: light-dark(#991b1b, #fca5a5);
+
+  --color-info: light-dark(#0369a1, #38bdf8);
+  --color-info-tint: light-dark(#e0f2fe, rgba(56, 189, 248, 0.16));
+  --color-info-text: light-dark(#0c4a6e, #bae6fd);
+
+  /* Category / Swatch accents (WCAG >= 4.5:1 text contrast on tint) */
+  --cat-indigo: light-dark(#3730a3, #a5b4fc);
+  --cat-indigo-bg: light-dark(#eef2ff, rgba(99, 102, 241, 0.18));
+  --cat-teal: light-dark(#115e59, #5eead4);
+  --cat-teal-bg: light-dark(#ccfbf1, rgba(20, 184, 166, 0.18));
+  --cat-amber: light-dark(#92400e, #fcd34d);
+  --cat-amber-bg: light-dark(#fef3c7, rgba(245, 158, 11, 0.18));
+  --cat-rose: light-dark(#9f1239, #fda4af);
+  --cat-rose-bg: light-dark(#ffe4e6, rgba(244, 63, 94, 0.18));
+  --cat-emerald: light-dark(#14532d, #6ee7b7);
+  --cat-emerald-bg: light-dark(#dcfce7, rgba(16, 185, 129, 0.18));
+  --cat-violet: light-dark(#5b21b6, #c4b5fd);
+  --cat-violet-bg: light-dark(#ede9fe, rgba(139, 92, 246, 0.18));
+
+  /* Shadows */
+  --shadow-xs: light-dark(
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.3)
+  );
+  --shadow-sm: light-dark(
+    0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 2px 6px rgba(0, 0, 0, 0.35)
+  );
+  --shadow-md: light-dark(
+    0 8px 24px -4px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.05),
+    0 12px 28px -4px rgba(0, 0, 0, 0.55)
+  );
+  --shadow-lg: light-dark(
+    0 20px 44px -8px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08),
+    0 24px 48px -8px rgba(0, 0, 0, 0.72)
+  );
+
+  /* Scrollbars */
+  --color-scrollbar-track: light-dark(#f1f3f8, #121621);
+  --color-scrollbar-thumb: light-dark(#9ca3af, #475569);
+
+  /* Drag drop marker */
+  --drop-marker-color: light-dark(#4f46e5, #818cf8);
+
+  accent-color: var(--color-primary-solid);
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+

@@ -1,0 +1,504 @@
+/* ==========================================================================
+   TASKFLOW Modals & Forms — Native <dialog>, Validation, Settings
+   ========================================================================== */
+
+dialog.modal {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: transparent;
+  color: var(--color-text-primary);
+  inline-size: min(560px, calc(100dvw - 2rem));
+  max-inline-size: 100%;
+  max-block-size: calc(100dvb - 2rem);
+  margin: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+dialog.modal.modal-compact {
+  inline-size: min(440px, calc(100dvw - 2rem));
+}
+
+/* Mandatory page scroll containment behind modal */
+dialog.modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.modal::backdrop {
+  background-color: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Top-layer entry transition */
+dialog.modal[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base),
+    display var(--transition-base),
+    overlay var(--transition-base);
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  dialog.modal[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+.modal-surface {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-surface-elevated);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6) var(--space-4);
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.modal-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+}
+
+.modal-subtitle {
+  margin-block-start: 2px;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.modal-close-btn {
+  flex-shrink: 0;
+  margin-block-start: -4px;
+  margin-inline-end: -4px;
+}
+
+.modal-body {
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding-block-start: var(--space-3);
+}
+
+.modal-body + .modal-footer,
+.settings-sections + .modal-footer {
+  padding: var(--space-4) var(--space-6) var(--space-5);
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+
+/* Form Controls */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.field-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.required-mark {
+  color: var(--color-danger);
+}
+
+.optional-mark {
+  font-weight: 400;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+  inline-size: 100%;
+  font: inherit;
+  font-size: max(1rem, 0.9375rem);
+  padding: 0.625rem 0.85rem;
+  min-block-size: 44px;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.field-textarea {
+  min-block-size: 88px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+  border-color: var(--color-border-focus);
+}
+
+/* Post-interaction & ARIA invalid state */
+.field-input[aria-invalid="true"],
+.field-textarea[aria-invalid="true"],
+.field-select[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-tint);
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-danger-text);
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+/* Quick Date Picks */
+.date-quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block-start: 2px;
+}
+
+.chip-btn {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.chip-btn:hover {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-text);
+  border-color: transparent;
+}
+
+/* Priority Radio Pills */
+.form-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.priority-radio-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.priority-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.priority-option input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+.priority-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.priority-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--radius-full);
+}
+
+.priority-low .priority-dot { background-color: var(--color-text-muted); }
+.priority-medium .priority-dot { background-color: var(--color-warning); }
+.priority-high .priority-dot { background-color: var(--color-danger); }
+
+.priority-option input:focus-visible + .priority-pill {
+  outline: 2.5px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.priority-option input:checked + .priority-pill {
+  border-color: var(--color-primary-solid);
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-text);
+}
+
+.priority-option input:checked + .priority-pill.priority-high {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-tint);
+  color: var(--color-danger-text);
+}
+
+.priority-option input:checked + .priority-pill.priority-medium {
+  border-color: var(--color-warning);
+  background-color: var(--color-warning-tint);
+  color: var(--color-warning-text);
+}
+
+/* Color Swatches in Add Category Modal */
+.color-swatch-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.swatch-option {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.swatch-option input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+.swatch-dot {
+  display: block;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  transition: transform var(--transition-fast);
+}
+
+.swatch-option input:checked + .swatch-dot {
+  outline: 2.5px solid var(--color-text-primary);
+  outline-offset: 2px;
+  transform: scale(1.06);
+}
+
+.swatch-option input:focus-visible + .swatch-dot {
+  outline: 2.5px solid var(--color-border-focus);
+  outline-offset: 3px;
+}
+
+/* Confirmation Modal Details */
+.confirm-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.confirm-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-danger-tint);
+  color: var(--color-danger-text);
+  flex-shrink: 0;
+}
+
+.confirm-message {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.confirm-task-preview {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-subtle);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* Settings Modal */
+.settings-sections {
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-block-size: 62dvb;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.settings-heading {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.settings-description {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.theme-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-subtle);
+  margin-block-start: var(--space-1);
+}
+
+.theme-choice-btn {
+  min-block-size: 38px;
+  border: 0;
+  border-radius: calc(var(--radius-md) - 2px);
+  background: transparent;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.theme-choice-btn[aria-pressed="true"] {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.settings-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-1);
+}
+
+.settings-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-subtle);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.settings-cat-remove {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 20px;
+  block-size: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.settings-cat-remove:hover {
+  background-color: var(--color-danger-tint);
+  color: var(--color-danger-text);
+}
+
+.settings-actions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-1);
+}
+
+.file-upload-btn {
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .form-grid-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal-header,
+  .modal-form,
+  .modal-body,
+  .settings-sections {
+    padding-inline: var(--space-4);
+  }
+
+  .modal-body + .modal-footer,
+  .settings-sections + .modal-footer {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.modal[open] {
+    transition: none;
+  }
+}
+
