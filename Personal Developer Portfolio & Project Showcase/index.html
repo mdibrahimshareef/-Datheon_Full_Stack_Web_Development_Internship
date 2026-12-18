@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('portfolio-color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing contexts.
+    }
+  </script>
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="description"
+    content="Personal developer portfolio of Ibrahim — Information Technology student and Full Stack Web Development Intern at Dethion in Hyderabad, India.">
+  <meta name="author" content="Ibrahim">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ibrahim | Frontend &amp; Full Stack Developer">
+  <meta property="og:description"
+    content="An aspiring software developer focused on building responsive, accessible, and functional web experiences.">
+  <meta property="og:locale" content="en_IN">
+
+  <title>Ibrahim | Frontend &amp; Full Stack Developer</title>
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/script.js"></script>
+</head>
+
+<body id="top">
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="#home" aria-label="Ibrahim — Back to home">
+        <span class="logo-monogram" aria-hidden="true">IB</span>
+        <span class="logo-name">Ibrahim</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle"
+          aria-controls="site-menu" aria-expanded="false">
+          <svg class="icon-svg icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-svg icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="menu-resume-item">
+            <a href="assets/resume/Ibrahim-Resume.pdf" download="Ibrahim-Resume.pdf" class="menu-resume-link"
+              data-resume-link>
+              <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Switch color theme">
+          <svg class="icon-svg icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-svg icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="assets/resume/Ibrahim-Resume.pdf" download="Ibrahim-Resume.pdf"
+          class="btn btn-sm btn-outline header-resume" data-resume-link>
+          <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Resume</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero section" tabindex="-1">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-meta-row">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Full Stack Web Development Intern at Datheon</span>
+            </span>
+            <span class="location-pill">
+              <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Hyderabad, India</span>
+            </span>
+          </div>
+
+          <p class="hero-greeting">Hi, I'm Ibrahim.</p>
+          <h1 id="main-heading" class="hero-title" tabindex="-1">
+            Building digital experiences with code and creativity.
+          </h1>
+          <p class="hero-role">Frontend &amp; Full Stack Developer</p>
+          <p class="hero-description">
+            An aspiring software developer focused on building responsive, accessible, and functional web experiences.
+          </p>
+
+          <p class="hero-availability">
+            <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Currently interning at Datheon · Open to frontend &amp; full-stack opportunities</span>
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>View My Work</span>
+              <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="assets/resume/Ibrahim-Resume.pdf" download="Ibrahim-Resume.pdf" class="btn btn-secondary"
+              data-resume-link>
+              <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+
+          <div class="hero-social-row">
+            <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="social-link"
+              data-social="github">
+              <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                </path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer"
+              class="social-link" data-social="linkedin">
+              <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-visual" aria-label="Developer profile summary">
+          <figure class="code-panel">
+            <figcaption id="hero-code-caption" class="code-panel-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="code-filename">ibrahim.profile.js</span>
+              <span class="code-badge">ES6+</span>
+            </figcaption>
+            <pre class="code-panel-body" role="region" aria-labelledby="hero-code-caption" tabindex="0"><code><span class="tok-kw">export const</span> <span class="tok-id">developer</span> <span class="tok-op">=</span> {
+  <span class="tok-prop">name</span>: <span class="tok-str">'Mohammed Ibrahim Shareef'</span>,
+  <span class="tok-prop">role</span>: <span class="tok-str">'Frontend Software Developer'</span>,
+  <span class="tok-prop">internship</span>: <span class="tok-str">'Datheon (Full Stack Intern)'</span>,
+  <span class="tok-prop">location</span>: <span class="tok-str">'Hyderabad, India'</span>,
+  <span class="tok-prop">education</span>: <span class="tok-str">'B.E. IT · Osmania University'</span>,
+  <span class="tok-prop">focus</span>: [
+    <span class="tok-str">'Semantic HTML5 &amp; Accessibility'</span>,
+    <span class="tok-str">'Responsive Modern CSS'</span>,
+    <span class="tok-str">'Modular JavaScript &amp; Full-Stack Apps'</span>
+  ]
+};</code></pre>
+          </figure>
+
+          <ul class="tech-indicators" aria-label="Primary technologies">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript ES6+</li>
+            <li>Tailwind CSS</li>
+            <li>React</li>
+            <li>PostgreSQL</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section reveal-block" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">01 / About</p>
+          <h2 class="section-title">Engineering web software with clarity and purpose.</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-narrative">
+            <p>
+              I am an Information Technology engineering student at Osmania
+              University in Hyderabad, India, with a dedicated interest in software development and modern web
+              engineering.
+            </p>
+            <p>
+              My learning journey started with core frontend fundamentals—semantic HTML5, responsive CSS layout systems,
+              and vanilla JavaScript—before expanding into full-stack application development with React, Node.js,
+              Express.js, PostgreSQL, and Supabase.
+            </p>
+            <p>
+              Currently, as a Full Stack Web Development Intern at Datheon, I am working on assigned internship projects
+              that emphasize practical problem-solving, clean component organization, accessibility, and maintainable
+              code that holds up in real-world usage.
+            </p>
+          </div>
+
+          <div class="about-pillars">
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Maintainable Code</h3>
+                <p>Writing modular, readable code with clear separation of concerns and semantic markup.</p>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="14" x="3" y="3" rx="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <div>
+                <h3>Responsive &amp; Accessible</h3>
+                <p>Designing interfaces that adapt across viewports and work reliably with keyboard and assistive tech.
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
+                  <path d="M3 12A9 3 0 0 0 21 12"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Full-Stack Growth</h3>
+                <p>Applying frontend architecture alongside backend APIs and relational databases on practical builds.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section reveal-block" tabindex="-1">
+      <div class="container">
+        <header class="section-header section-header-split">
+          <div>
+            <p class="section-eyebrow">02 / Technical Skills</p>
+            <h2 class="section-title">Tools and technologies I work with.</h2>
+            <p class="section-lead">
+              Technologies I use confidently are distinguished clearly from skills I am actively developing through
+              projects and internship work.
+            </p>
+          </div>
+
+          <div class="skills-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter technologies by proficiency stage">
+              <button type="button" class="filter-btn" data-skill-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-btn" data-skill-filter="confident"
+                aria-pressed="false">Confident</button>
+              <button type="button" class="filter-btn" data-skill-filter="developing"
+                aria-pressed="false">Developing</button>
+            </div>
+            <div class="skill-legend" aria-label="Skill tier legend">
+              <span class="legend-item">
+                <span class="tier-badge tier-confident">Confident</span>
+                <span>Core foundation</span>
+              </span>
+              <span class="legend-item">
+                <span class="tier-badge tier-developing">Developing</span>
+                <span>Actively building with</span>
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <div class="skills-grid">
+          <article class="skill-card" data-category="frontend">
+            <header class="skill-card-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9 21V9"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Frontend</h3>
+                <p>Markup, styling systems, interactivity, and component UIs</p>
+              </div>
+            </header>
+            <ul class="skill-list">
+              <li class="skill-item" data-level="confident">
+                <span class="skill-name">HTML5</span>
+                <span class="tier-badge tier-confident">Confident</span>
+              </li>
+              <li class="skill-item" data-level="confident">
+                <span class="skill-name">CSS3</span>
+                <span class="tier-badge tier-confident">Confident</span>
+              </li>
+              <li class="skill-item" data-level="confident">
+                <span class="skill-name">JavaScript</span>
+                <span class="tier-badge tier-confident">Confident</span>
+              </li>
+              <li class="skill-item" data-level="confident">
+                <span class="skill-name">Responsive Design</span>
+                <span class="tier-badge tier-confident">Confident</span>
+              </li>
+              <li class="skill-item" data-level="developing">
+                <span class="skill-name">React</span>
+                <span class="tier-badge tier-developing">Developing</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-category="styling">
+            <header class="skill-card-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5Z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Styling</h3>
+                <p>Utility-first design workflows alongside custom CSS</p>
+              </div>
+            </header>
+            <ul class="skill-list">
+              <li class="skill-item" data-level="confident">
+                <span class="skill-name">Tailwind CSS</span>
+                <span class="tier-badge tier-confident">Confident</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-category="tools">
+            <header class="skill-card-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z">
+                  </path>
+                </svg>
+              </div>
+              <div>
+                <h3>Development Tools</h3>
+                <p>Version control, collaboration, and modern editors</p>
+              </div>
+            </header>
+            <ul class="skill-list">
+              <li class="skill-item" data-level="confident">
+                <span class="skill-name">Git</span>
+                <span class="tier-badge tier-confident">Confident</span>
+              </li>
+              <li class="skill-item" data-level="confident">
+                <span class="skill-name">GitHub</span>
+                <span class="tier-badge tier-confident">Confident</span>
+              </li>
+              <li class="skill-item" data-level="confident">
+                <span class="skill-name">VS Code</span>
+                <span class="tier-badge tier-confident">Confident</span>
+              </li>
+              <li class="skill-item" data-level="confident">
+                <span class="skill-name">Antigravity IDE</span>
+                <span class="tier-badge tier-confident">Confident</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-category="backend">
+            <header class="skill-card-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
+              </div>
+              <div>
+                <h3>Backend &amp; Database</h3>
+                <p>Server-side logic, APIs, and relational data modeling</p>
+              </div>
+            </header>
+            <ul class="skill-list">
+              <li class="skill-item" data-level="developing">
+                <span class="skill-name">Node.js</span>
+                <span class="tier-badge tier-developing">Developing</span>
+              </li>
+              <li class="skill-item" data-level="developing">
+                <span class="skill-name">Express.js</span>
+                <span class="tier-badge tier-developing">Developing</span>
+              </li>
+              <li class="skill-item" data-level="developing">
+                <span class="skill-name">PostgreSQL</span>
+                <span class="tier-badge tier-developing">Developing</span>
+              </li>
+              <li class="skill-item" data-level="developing">
+                <span class="skill-name">Supabase</span>
+                <span class="tier-badge tier-developing">Developing</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section reveal-block" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">03 / Featured Projects</p>
+          <h2 class="section-title">Selected web applications &amp; engineering builds.</h2>
+          <p class="section-lead">
+            Each card outlines the core problem scope and stack. External repository and deployment links are shown
+            where available, with clear placeholders where links or live screenshots are pending configuration.
+          </p>
+        </header>
+
+        <div id="projects-grid" class="projects-grid">
+          <noscript>
+            <p class="noscript-note">
+              JavaScript is required to render interactive project cards and case-study modals. Enable JavaScript to
+              view SYNCORA, ATLAS, and the Personal Developer Portfolio.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="section reveal-block" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">04 / Experience &amp; Education</p>
+          <h2 class="section-title">Background &amp; academic foundation.</h2>
+        </header>
+
+        <div class="timeline-grid">
+          <div class="timeline-column">
+            <h3 class="timeline-column-title">Experience</h3>
+            <ol class="timeline-list">
+              <li class="timeline-item">
+                <div class="timeline-marker" aria-hidden="true"></div>
+                <div class="timeline-content">
+                  <div class="timeline-meta">
+                    <span class="timeline-tag">Internship</span>
+                    <span class="timeline-date">Current · Configurable dates</span>
+                  </div>
+                  <h4 class="timeline-heading">Full Stack Web Development Intern</h4>
+                  <p class="timeline-org">Dethion</p>
+                  <p class="timeline-desc">
+                    Working on assigned full-stack web development internship projects, focusing on clean frontend
+                    architecture, responsive layouts, and practical full-stack workflows.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="timeline-column">
+            <h3 class="timeline-column-title">Education</h3>
+            <ol class="timeline-list">
+              <li class="timeline-item">
+                <div class="timeline-marker" aria-hidden="true"></div>
+                <div class="timeline-content">
+                  <div class="timeline-meta">
+                    <span class="timeline-tag">Undergraduate</span>
+                    <span class="timeline-date">Ongoing · Configurable dates</span>
+                  </div>
+                  <h4 class="timeline-heading">Bachelor of Technology — Information Technology</h4>
+                  <p class="timeline-org">Osmania University</p>
+                  <p class="timeline-desc">
+                    Pursuing core computer science and information technology coursework while building web engineering
+                    skills alongside academic studies.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" class="section reveal-block" tabindex="-1">
+      <div class="container">
+        <div class="resume-banner">
+          <div class="resume-icon-box" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <line x1="10" y1="9" x2="8" y2="9"></line>
+            </svg>
+          </div>
+
+          <div class="resume-copy">
+            <p class="section-eyebrow">05 / Resume</p>
+            <h2 class="resume-title">Download a copy of my resume.</h2>
+            <p class="resume-desc">
+              A structured summary covering my Information Technology degree at ISL Engineering College (Osmania
+              University), current full-stack internship at Dethion, technical stack, and featured project work.
+            </p>
+            <p class="resume-path-note">
+              PDF destination: <code>assets/resume/Ibrahim-Resume.pdf</code>
+            </p>
+            <p class="resume-status" role="status" aria-live="polite" data-resume-status></p>
+          </div>
+
+          <div class="resume-actions">
+            <a href="assets/resume/Ibrahim-Resume.pdf" download="Ibrahim-Resume.pdf" class="btn btn-primary"
+              data-resume-link>
+              <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume (PDF)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section reveal-block" tabindex="-1">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">06 / Contact</p>
+          <h2 class="section-title">Let's connect and build something useful.</h2>
+          <p class="section-lead">
+            Based in Hyderabad, India. Reach out directly by email or connect on GitHub and LinkedIn.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-primary-card">
+            <div class="contact-card-top">
+              <span class="contact-label">Direct Email (Configurable Placeholder)</span>
+              <div class="email-copy-row">
+                <code id="contact-email" class="contact-email-code">ibrahim@example.com</code>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="contact-email"
+                    aria-label="Copy email address">
+                    <svg class="icon-svg icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                    <svg class="icon-svg icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span class="copy-btn-label">Copy</span>
+                  </button>
+                  <span class="copy-tip" role="status"></span>
+                </span>
+              </div>
+            </div>
+
+            <p class="contact-note">
+              This portfolio is a static site with no backend server, so contact actions use native email links and
+              direct clipboard copy rather than a simulated form.
+            </p>
+
+            <div class="contact-cta-row">
+              <a href="mailto:ibrahim@example.com" class="btn btn-primary" data-email-link>
+                <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Send an Email</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-links-card">
+            <h3 class="contact-links-title">Details &amp; Profiles</h3>
+            <ul class="contact-meta-list">
+              <li class="contact-meta-item">
+                <span class="meta-key">Location</span>
+                <span class="meta-val">Hyderabad, India</span>
+              </li>
+              <li class="contact-meta-item">
+                <span class="meta-key">GitHub</span>
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="meta-link"
+                  data-social="github">
+                  <span>github.com/your-username</span>
+                  <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </li>
+              <li class="contact-meta-item">
+                <span class="meta-key">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer"
+                  class="meta-link" data-social="linkedin">
+                  <span>linkedin.com/in/your-profile</span>
+                  <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="site-logo" href="#home" aria-label="Ibrahim — Back to home">
+          <span class="logo-monogram" aria-hidden="true">IB</span>
+          <span class="logo-name">Ibrahim</span>
+        </a>
+        <p class="footer-copy">
+          &copy; <span id="copyright-year">2026</span> Ibrahim. Crafted with semantic HTML5, modern CSS, and vanilla
+          ES6+ JavaScript.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-actions">
+        <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="icon-btn"
+          aria-label="GitHub profile" data-social="github">
+          <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+            </path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="icon-btn"
+          aria-label="LinkedIn profile" data-social="linkedin">
+          <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect width="4" height="12" x="2" y="9"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <button type="button" id="back-to-top" class="btn btn-sm btn-outline back-to-top">
+          <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+          <span>Back to top</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <dialog id="project-modal" class="project-dialog" closedby="any" aria-labelledby="modal-project-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div class="dialog-header-copy">
+          <span id="modal-project-category" class="dialog-eyebrow">Project Case Study</span>
+          <h1 id="modal-project-title" class="dialog-title">Project Title</h1>
+        </div>
+        <button type="button" class="icon-btn dialog-close" data-close-modal aria-label="Close project details"
+          autofocus>
+          <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div id="modal-project-body" class="dialog-body"></div>
+    </div>
+  </dialog>
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="SYNCORA conceptual workflow interface preview">
+  <defs>
+    <linearGradient id="syncora-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <pattern id="syncora-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148,163,184,0.07)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#syncora-bg)"/>
+  <rect width="800" height="500" fill="url(#syncora-grid)"/>
+
+  <!-- App window shell -->
+  <rect x="44" y="40" width="712" height="404" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <!-- Window header -->
+  <path d="M 44 54 A 14 14 0 0 1 58 40 H 742 A 14 14 0 0 1 756 54 V 84 H 44 Z" fill="#131c31"/>
+  <line x1="44" y1="84" x2="756" y2="84" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="70" cy="62" r="5" fill="#334155"/>
+  <circle cx="88" cy="62" r="5" fill="#334155"/>
+  <circle cx="106" cy="62" r="5" fill="#334155"/>
+  <rect x="136" y="54" width="128" height="16" rx="4" fill="#1e293b"/>
+  <text x="150" y="66" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">SYNCORA // BOARD</text>
+
+  <!-- Sidebar -->
+  <rect x="44" y="84" width="156" height="360" fill="#0d1424"/>
+  <line x1="200" y1="84" x2="200" y2="444" stroke="#1e293b" stroke-width="1"/>
+  <rect x="64" y="106" width="116" height="24" rx="6" fill="#1e293b"/>
+  <rect x="74" y="114" width="64" height="8" rx="3" fill="#38bdf8"/>
+  <rect x="64" y="144" width="98" height="10" rx="3" fill="#1e293b"/>
+  <rect x="64" y="168" width="84" height="10" rx="3" fill="#1e293b"/>
+  <rect x="64" y="192" width="108" height="10" rx="3" fill="#1e293b"/>
+  <rect x="64" y="216" width="76" height="10" rx="3" fill="#1e293b"/>
+
+  <!-- Kanban Columns -->
+  <!-- Column 1 -->
+  <rect x="220" y="104" width="164" height="316" rx="10" fill="#111a2e" stroke="#1e293b" stroke-width="1"/>
+  <rect x="234" y="120" width="70" height="10" rx="3" fill="#64748b"/>
+  <rect x="234" y="146" width="136" height="74" rx="8" fill="#17233b" stroke="#253453" stroke-width="1"/>
+  <rect x="246" y="160" width="96" height="8" rx="3" fill="#cbd5e1"/>
+  <rect x="246" y="176" width="112" height="6" rx="2" fill="#475569"/>
+  <rect x="246" y="196" width="44" height="14" rx="7" fill="rgba(56,189,248,0.16)"/>
+  <rect x="234" y="232" width="136" height="74" rx="8" fill="#17233b" stroke="#253453" stroke-width="1"/>
+  <rect x="246" y="246" width="84" height="8" rx="3" fill="#cbd5e1"/>
+  <rect x="246" y="262" width="104" height="6" rx="2" fill="#475569"/>
+  <rect x="246" y="282" width="52" height="14" rx="7" fill="rgba(56,189,248,0.16)"/>
+
+  <!-- Column 2 -->
+  <rect x="398" y="104" width="164" height="316" rx="10" fill="#111a2e" stroke="#1e293b" stroke-width="1"/>
+  <rect x="412" y="120" width="82" height="10" rx="3" fill="#38bdf8" opacity="0.8"/>
+  <rect x="412" y="146" width="136" height="86" rx="8" fill="#17233b" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1"/>
+  <rect x="424" y="160" width="106" height="8" rx="3" fill="#f1f5f9"/>
+  <rect x="424" y="176" width="92" height="6" rx="2" fill="#64748b"/>
+  <rect x="424" y="190" width="76" height="6" rx="2" fill="#475569"/>
+  <rect x="424" y="208" width="56" height="14" rx="7" fill="rgba(56,189,248,0.2)"/>
+
+  <!-- Column 3 -->
+  <rect x="576" y="104" width="164" height="316" rx="10" fill="#111a2e" stroke="#1e293b" stroke-width="1"/>
+  <rect x="590" y="120" width="60" height="10" rx="3" fill="#64748b"/>
+  <rect x="590" y="146" width="136" height="66" rx="8" fill="#17233b" stroke="#253453" stroke-width="1"/>
+  <rect x="602" y="160" width="92" height="8" rx="3" fill="#94a3b8"/>
+  <rect x="602" y="176" width="104" height="6" rx="2" fill="#475569"/>
+  <rect x="602" y="192" width="46" height="12" rx="6" fill="rgba(34,197,94,0.18)"/>
+
+  <!-- Honest Placeholder Stamp -->
+  <rect x="488" y="456" width="268" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="622" y="474" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">CONCEPTUAL PREVIEW · ADD SCREENSHOT</text>
+</svg>

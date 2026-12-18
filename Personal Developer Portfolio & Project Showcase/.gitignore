@@ -1,0 +1,12 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Dependencies & build artifacts (if any local tooling is used)
+node_modules/
+.vercel/
+*.log

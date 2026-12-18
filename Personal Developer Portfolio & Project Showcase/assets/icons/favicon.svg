@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    rect.bg { fill: #09090b; }
+    rect.border { stroke: #27272a; }
+    text.mono { fill: #fafafa; }
+    circle.dot { fill: #38bdf8; }
+    @media (prefers-color-scheme: light) {
+      rect.bg { fill: #fafafa; }
+      rect.border { stroke: #d4d4d8; }
+      text.mono { fill: #09090b; }
+      circle.dot { fill: #0284c7; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <rect class="border" x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke-width="2"/>
+  <text class="mono" x="30" y="42" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-weight="700" font-size="28" letter-spacing="-1">IB</text>
+  <circle class="dot" cx="50" cy="18" r="4"/>
+</svg>

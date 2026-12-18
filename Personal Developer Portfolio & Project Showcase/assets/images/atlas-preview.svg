@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="ATLAS conceptual travel platform interface preview">
+  <defs>
+    <linearGradient id="atlas-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091116"/>
+      <stop offset="100%" stop-color="#101c24"/>
+    </linearGradient>
+    <pattern id="atlas-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(94,234,212,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#atlas-bg)"/>
+  <rect width="800" height="500" fill="url(#atlas-grid)"/>
+
+  <!-- Browser frame -->
+  <rect x="44" y="40" width="712" height="404" rx="14" fill="#0e171f" stroke="#1e2d3b" stroke-width="1.5"/>
+  <path d="M 44 54 A 14 14 0 0 1 58 40 H 742 A 14 14 0 0 1 756 54 V 84 H 44 Z" fill="#13202b"/>
+  <line x1="44" y1="84" x2="756" y2="84" stroke="#1e2d3b" stroke-width="1"/>
+  <circle cx="70" cy="62" r="5" fill="#334155"/>
+  <circle cx="88" cy="62" r="5" fill="#334155"/>
+  <circle cx="106" cy="62" r="5" fill="#334155"/>
+  <text x="138" y="66" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">ATLAS // DISCOVERY</text>
+
+  <!-- Search & filter bar -->
+  <rect x="72" y="106" width="656" height="48" rx="10" fill="#14232f" stroke="#243a4d" stroke-width="1"/>
+  <rect x="92" y="124" width="160" height="12" rx="4" fill="#334b5e"/>
+  <rect x="276" y="124" width="110" height="12" rx="4" fill="#233747"/>
+  <rect x="410" y="124" width="100" height="12" rx="4" fill="#233747"/>
+  <rect x="620" y="116" width="92" height="28" rx="6" fill="#2dd4bf" opacity="0.85"/>
+
+  <!-- Destination cards -->
+  <g>
+    <rect x="72" y="176" width="204" height="240" rx="10" fill="#14232f" stroke="#243a4d" stroke-width="1"/>
+    <rect x="86" y="190" width="176" height="114" rx="7" fill="#192d3d"/>
+    <!-- Abstract mountain/horizon contour -->
+    <path d="M 86 286 L 136 240 L 178 270 L 214 230 L 262 276 V 304 H 86 Z" fill="#2dd4bf" opacity="0.22"/>
+    <circle cx="230" cy="218" r="10" fill="#38bdf8" opacity="0.45"/>
+    <rect x="86" y="320" width="122" height="10" rx="3" fill="#e2e8f0"/>
+    <rect x="86" y="340" width="154" height="7" rx="2" fill="#64748b"/>
+    <rect x="86" y="356" width="132" height="7" rx="2" fill="#475569"/>
+    <rect x="86" y="380" width="64" height="18" rx="9" fill="rgba(45,212,191,0.18)"/>
+  </g>
+
+  <g>
+    <rect x="298" y="176" width="204" height="240" rx="10" fill="#14232f" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="1"/>
+    <rect x="312" y="190" width="176" height="114" rx="7" fill="#192d3d"/>
+    <path d="M 312 280 Q 380 232 488 272 V 304 H 312 Z" fill="#38bdf8" opacity="0.25"/>
+    <circle cx="352" cy="222" r="12" fill="#2dd4bf" opacity="0.4"/>
+    <rect x="312" y="320" width="138" height="10" rx="3" fill="#f8fafc"/>
+    <rect x="312" y="340" width="148" height="7" rx="2" fill="#64748b"/>
+    <rect x="312" y="356" width="120" height="7" rx="2" fill="#475569"/>
+    <rect x="312" y="380" width="72" height="18" rx="9" fill="rgba(56,189,248,0.2)"/>
+  </g>
+
+  <g>
+    <rect x="524" y="176" width="204" height="240" rx="10" fill="#14232f" stroke="#243a4d" stroke-width="1"/>
+    <rect x="538" y="190" width="176" height="114" rx="7" fill="#192d3d"/>
+    <path d="M 538 288 L 598 250 L 642 268 L 714 236 V 304 H 538 Z" fill="#2dd4bf" opacity="0.18"/>
+    <rect x="538" y="320" width="114" height="10" rx="3" fill="#cbd5e1"/>
+    <rect x="538" y="340" width="150" height="7" rx="2" fill="#64748b"/>
+    <rect x="538" y="356" width="118" height="7" rx="2" fill="#475569"/>
+    <rect x="538" y="380" width="60" height="18" rx="9" fill="rgba(45,212,191,0.18)"/>
+  </g>
+
+  <!-- Honest Placeholder Stamp -->
+  <rect x="488" y="456" width="268" height="28" rx="6" fill="#0e171f" stroke="#243a4d" stroke-width="1"/>
+  <text x="622" y="474" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">CONCEPTUAL PREVIEW · ADD SCREENSHOT</text>
+</svg>
