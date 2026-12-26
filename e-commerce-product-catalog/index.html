@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('cartflow_market_state_v1');
+          var theme = null;
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark')) {
+              theme = parsed.theme;
+            }
+          }
+          if (!theme) {
+            var legacy = localStorage.getItem('cartflow_theme_v1');
+            if (legacy === 'light' || legacy === 'dark') {
+              theme = legacy;
+            }
+          }
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.dataset.theme = theme;
+            if (meta) meta.setAttribute('content', theme);
+          } else {
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = prefersDark ? 'dark' : 'light';
+            if (meta) meta.setAttribute('content', 'light dark');
+          }
+        } catch (e) {
+          /* Ignore storage access restrictions */
+        }
+      })();
+    </script>
+    <title>CartFlow Market — Curated Goods &amp; Everyday Essentials</title>
+    <meta
+      name="description"
+      content="Discover curated electronics, fine jewelry, and modern apparel at CartFlow Market with live filtering, persistent cart, promo engine, and accessible checkout."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234338ca'/%3E%3Cpath d='M9 10h2l2.2 9.2a1.5 1.5 0 0 0 1.5 1.1h7.8a1.5 1.5 0 0 0 1.4-1l1.6-5.8H12.2' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='15' cy='24.5' r='1.5' fill='%23ffffff'/%3E%3Ccircle cx='22' cy='24.5' r='1.5' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

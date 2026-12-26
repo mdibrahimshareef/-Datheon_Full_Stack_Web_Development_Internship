@@ -1,0 +1,32 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-xs);
+  line-height: 1.2;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.starFilled {
+  color: var(--star-color);
+  fill: var(--star-color);
+}
+
+.starEmpty {
+  color: var(--border-strong);
+  fill: transparent;
+}
+
+.rate {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.count {
+  color: var(--text-muted);
+}
