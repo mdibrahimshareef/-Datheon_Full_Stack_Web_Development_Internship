@@ -1,0 +1,117 @@
+@layer responsive {
+  @media (max-width: 1100px) {
+    .dashboard-container {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .error-state:not(.is-compact) {
+      min-block-size: 320px;
+      justify-content: center;
+    }
+
+    .dashboard-skeleton .skeleton-metric:nth-child(n + 3),
+    .dashboard-skeleton .skeleton-chart,
+    .dashboard-skeleton .forecast-grid-skeleton {
+      display: none;
+    }
+
+    .dashboard-sidebar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .header-inner {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .header-search-slot {
+      max-width: none;
+      justify-self: stretch;
+    }
+
+    .header-controls {
+      justify-content: space-between;
+    }
+
+    .bento-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .analytics-two-col,
+    .dashboard-sidebar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .five-day-card-btn {
+      grid-template-columns: 88px 1fr auto 20px;
+      grid-template-areas:
+        'date icon precip chev'
+        'range range range chev';
+      row-gap: 0.55rem;
+    }
+
+    .five-day-date-col {
+      grid-area: date;
+    }
+    .five-day-icon-col {
+      grid-area: icon;
+    }
+    .five-day-precip {
+      grid-area: precip;
+    }
+    .five-day-range-col {
+      grid-area: range;
+    }
+    .five-day-chevron {
+      grid-area: chev;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header-inner,
+    .dashboard-container {
+      padding-inline: 0.875rem;
+    }
+
+    .card,
+    .hero-weather {
+      padding: 1rem;
+    }
+
+    .bento-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-illustration {
+      margin-inline-start: 0;
+    }
+
+    .locate-btn-label {
+      display: none;
+    }
+
+    .search-input {
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .btn-control,
+    .btn-ghost,
+    .btn-primary,
+    .btn-secondary,
+    .segmented-btn,
+    .theme-btn,
+    .city-card-select,
+    .city-card-remove,
+    .recent-item-btn {
+      min-block-size: 44px;
+    }
+  }
+}

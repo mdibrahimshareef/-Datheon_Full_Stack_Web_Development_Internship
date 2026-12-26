@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Weather Telemetry — Real-Time Weather Forecast & Climate Telemetry Dashboard with live atmospheric conditions, 5-day forecasts, air quality, and solar cycle telemetry."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var storedTheme = localStorage.getItem('wt_theme_preference');
+        var scheme =
+          storedTheme === 'light' || storedTheme === 'dark'
+            ? storedTheme
+            : storedTheme === 'system'
+              ? 'light dark'
+              : 'dark';
+        document
+          .querySelector('meta[name="color-scheme"]')
+          .setAttribute('content', scheme);
+      } catch (_err) {
+        document
+          .querySelector('meta[name="color-scheme"]')
+          .setAttribute('content', 'dark');
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <title>Weather Telemetry — Real-Time Climate Intelligence</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

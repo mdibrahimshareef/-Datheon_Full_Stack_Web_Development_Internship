@@ -1,0 +1,215 @@
+@layer components {
+  .app-shell {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: clip;
+    background-color: var(--bg-primary);
+    background-image:
+      radial-gradient(
+        circle at 12% 8%,
+        var(--atmo-glow-primary) 0%,
+        transparent 44%
+      ),
+      radial-gradient(
+        circle at 88% 16%,
+        var(--atmo-glow-secondary) 0%,
+        transparent 42%
+      ),
+      linear-gradient(180deg, var(--atmo-tint) 0%, transparent 360px);
+    transition: background-color 0.25s ease;
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: color-mix(in oklab, var(--bg-secondary) 86%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 0.75rem 1.25rem;
+    display: grid;
+    grid-template-columns: auto minmax(260px, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    border-radius: 0.625rem;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+  }
+
+  .brand-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .header-search-slot {
+    min-width: 0;
+    width: 100%;
+    max-width: 34rem;
+    justify-self: center;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .header-notice {
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 0.4rem 1.25rem 0.65rem;
+    font-size: 0.8125rem;
+    color: var(--accent-cyan);
+  }
+
+  /* Offline banner */
+  .offline-banner {
+    background-color: color-mix(in oklab, var(--bg-elevated) 92%, var(--accent-blue) 8%);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .offline-banner-inner {
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 0.625rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .offline-banner-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  /* Main Dashboard Grid */
+  .dashboard-container {
+    flex: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .dashboard-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .dashboard-main:focus {
+    outline: none;
+  }
+
+  .dashboard-sidebar {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .analytics-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  /* Generic Card Surface */
+  .card {
+    background-color: color-mix(in oklab, var(--bg-card) 92%, transparent);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    color: var(--text-primary);
+  }
+
+  .section-meta {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+
+  /* Footer */
+  .app-footer {
+    border-top: 1px solid var(--border-subtle);
+    background-color: color-mix(in oklab, var(--bg-secondary) 75%, transparent);
+    margin-top: 1.5rem;
+  }
+
+  .app-footer-inner {
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+}
